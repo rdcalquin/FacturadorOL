@@ -1,0 +1,11 @@
+import React, { createContext, useState, useEffect } from 'react'
+import axios from 'axios'
+export const AuthContext = createContext()
+export const AuthProvider = ({children})=>{
+  const [token, setToken] = useState(localStorage.getItem('token') || null)
+  useEffect(()=>{
+    axios.defaults.headers.common['Authorization'] = token ? `Bearer ${token}` : ''
+    if(token) localStorage.setItem('token', token); else localStorage.removeItem('token')
+  },[token])
+  return <AuthContext.Provider value={{token, setToken}}>{children}</AuthContext.Provider>
+}
